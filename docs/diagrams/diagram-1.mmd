@@ -1,0 +1,11 @@
+graph TD
+    A[视频链接输入] --> B[yt-dlp 下载]
+    B --> C{分析模式}
+    C -->|audio| D[faster-whisper 转写]
+    C -->|visual| E[PyAV 关键帧抽取]
+    C -->|full| D
+    C -->|full| E
+    D --> F[三级 AI 分析链]
+    E --> F
+    F --> G[Markdown 报告生成]
+    G --> H[NiceGUI 仪表盘展示]

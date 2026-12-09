@@ -1,0 +1,8 @@
+graph LR
+    A[分析报告 output/*.md] -->|/kb/reindex 自动入库| B[RAG 知识库<br>Chroma + bge]
+    B --> C[混合检索<br>向量 + BM25 + RRF]
+    C --> D[问答 /kb/ask]
+    C --> E[LangGraph Agent<br>自主调用工具]
+    D --> F[FastAPI + SSE<br>流式服务]
+    E --> F
+    C --> G[MCP Server<br>对外挂载]

@@ -8,19 +8,7 @@
 
 ## 系统架构
 
-```mermaid
-graph TD
-    A[视频链接输入] --> B[yt-dlp 下载]
-    B --> C{分析模式}
-    C -->|audio| D[faster-whisper 转写]
-    C -->|visual| E[PyAV 关键帧抽取]
-    C -->|full| D
-    C -->|full| E
-    D --> F[三级 AI 分析链]
-    E --> F
-    F --> G[Markdown 报告生成]
-    G --> H[NiceGUI 仪表盘展示]
-```
+![系统架构示意图](docs/diagrams/diagram-1.png)
 
 ## 核心设计决策
 
@@ -112,16 +100,7 @@ graph TD
 
 > 前面的三级分析链解决"单个视频这一次怎么看"；这一节解决"看过的所有内容如何变成可问答、可被 Agent 调用的知识资产"。项目已积累大量转写稿与分析报告，光靠一次性消费会浪费——于是补齐了 RAG 知识库、LangGraph Agent、RAGAS 口径评估、FastAPI+SSE 服务化，并把能力再封装成 MCP 工具。
 
-```mermaid
-graph LR
-    A[分析报告 output/*.md] -->|/kb/reindex 自动入库| B[RAG 知识库<br>Chroma + bge]
-    B --> C[混合检索<br>向量 + BM25 + RRF]
-    C --> D[问答 /kb/ask]
-    C --> E[LangGraph Agent<br>自主调用工具]
-    D --> F[FastAPI + SSE<br>流式服务]
-    E --> F
-    C --> G[MCP Server<br>对外挂载]
-```
+![检索增强与 Agent 化（RAG / Agent / 评估 / 服务化 / MCP）示意图](docs/diagrams/diagram-2.png)
 
 ### 6. RAG 知识库：把产出变成可问答的资产
 
