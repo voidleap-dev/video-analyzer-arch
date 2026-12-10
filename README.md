@@ -8,7 +8,7 @@
 
 ## 系统架构
 
-![系统架构示意图](docs/diagrams/diagram-1.png)
+<a href="docs/diagrams/diagram-1.png"><img src="docs/diagrams/diagram-1.png" alt="系统架构示意图" width="360"></a>
 
 ## 核心设计决策
 
@@ -100,7 +100,7 @@
 
 > 前面的三级分析链解决"单个视频这一次怎么看"；这一节解决"看过的所有内容如何变成可问答、可被 Agent 调用的知识资产"。项目已积累大量转写稿与分析报告，光靠一次性消费会浪费——于是补齐了 RAG 知识库、LangGraph Agent、RAGAS 口径评估、FastAPI+SSE 服务化，并把能力再封装成 MCP 工具。
 
-![检索增强与 Agent 化（RAG / Agent / 评估 / 服务化 / MCP）示意图](docs/diagrams/diagram-2.png)
+<a href="docs/diagrams/diagram-2.png"><img src="docs/diagrams/diagram-2.png" alt="检索增强与 Agent 化（RAG / Agent / 评估 / 服务化 / MCP）示意图" width="740"></a>
 
 ### 6. RAG 知识库：把产出变成可问答的资产
 
