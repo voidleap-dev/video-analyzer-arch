@@ -178,6 +178,8 @@ agent 节点（模型思考）
 
 ---
 
+仪表盘的「我的画像」支持在线编辑。保存时会校验 YAML 并备份原配置，新配置在下次分析时生效。
+
 ## 工程约束与取舍
 
 | 决策 | 选择 | 放弃的方案 | 原因 |
@@ -187,12 +189,3 @@ agent 节点（模型思考）
 | 报告格式 | Markdown | HTML/PDF | 用户要求一屏读完，MD 最轻量 |
 | GUI 框架 | NiceGUI | Streamlit/Gradio | 支持 WebSocket 实时推送，不需要轮询 |
 | 配置管理 | YAML + 环境变量 | .env 全量 | 结构化配置（模型链、Prompt）用 YAML，密钥用环境变量 |
-
----
-
-## 已知限制
-
-- 抖音 cookies 约每月需刷新一次；已提供一键刷新工具（`tools/refresh_douyin_cookies.py`，Playwright + Edge 扫码自动导出 Netscape cookies 并真实解析验证，旧文件自动备份）。更本质的限制是：抖音 detail 接口风控严格，同一套有效 cookies 也会间歇返回 403，下载/验证侧已做有限次重试。
-- B站免 cookies 但有频率限制，批量下载会触发风控
-- 视觉模式依赖 qwen-vl 多模态模型，免费额度有限
-- 用户画像通过仪表盘「我的画像」编辑器在线编辑 `user_profile.yaml`（保存前用 `yaml.safe_load` 校验语法、写前自动备份 `.bak`）；改完**下次分析即生效**——单次运行内不热重载，也不回改已生成的报告，不是进程内实时更新。
